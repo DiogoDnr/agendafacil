@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Fácil | Agendamento de Serviços</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Navegação principal">
+        <a class="brand" href="#cliente" aria-label="Agenda Fácil">
+          <span class="brand-mark">AF</span>
+          <span>Agenda Fácil</span>
+        </a>
+
+        <div class="nav-actions" role="tablist" aria-label="Áreas do sistema">
+          <button class="nav-button active" type="button" data-view="cliente" role="tab" aria-selected="true">
+            Área do Cliente
+          </button>
+          <button class="nav-button" type="button" data-view="admin" role="tab" aria-selected="false">
+            Administração
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div>
+          <p class="eyebrow">Agendamento online</p>
+          <h1>Reserve serviços sem conflito de horários.</h1>
+          <p class="hero-text">
+            Clientes escolhem horários disponíveis e a equipe acompanha tudo em uma área administrativa simples.
+          </p>
+        </div>
+
+        <div class="hero-card" aria-label="Resumo da agenda">
+          <span class="hero-card-label">Próximo horário livre</span>
+          <strong id="nextAvailableSlot">Selecione uma data</strong>
+          <small>Atualizado conforme a agenda salva neste navegador.</small>
+        </div>
+      </section>
+    </header>
+
+    <main class="container">
+      <section class="view active" id="cliente" aria-labelledby="clienteTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Cliente</p>
+          <h2 id="clienteTitle">Agendar serviço</h2>
+          <p>Preencha seus dados, consulte os horários disponíveis e confirme seu atendimento.</p>
+        </div>
+
+        <div class="client-grid">
+          <form class="card form-card" id="appointmentForm" novalidate>
+            <div class="field-group">
+              <label for="clientName">Nome completo</label>
+              <input id="clientName" name="name" type="text" placeholder="Ex: Ana Souza" autocomplete="name" required />
+              <span class="field-error" data-error-for="clientName"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="clientPhone">Telefone</label>
+              <input
+                id="clientPhone"
+                name="phone"
+                type="tel"
+                placeholder="(11) 99999-9999"
+                autocomplete="tel"
+                required
+              />
+              <span class="field-error" data-error-for="clientPhone"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="service">Serviço</label>
+              <select id="service" name="service" required>
+                <option value="">Selecione um serviço</option>
+                <option value="Corte de cabelo">Corte de cabelo</option>
+                <option value="Barba">Barba</option>
+                <option value="Manicure">Manicure</option>
+                <option value="Design de sobrancelhas">Design de sobrancelhas</option>
+                <option value="Limpeza de pele">Limpeza de pele</option>
+              </select>
+              <span class="field-error" data-error-for="service"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="professional">Profissional</label>
+              <select id="professional" name="professional" required>
+                <option value="">Selecione um profissional</option>
+                <option value="Mariana Costa">Mariana Costa</option>
+                <option value="Rafael Lima">Rafael Lima</option>
+                <option value="Beatriz Rocha">Beatriz Rocha</option>
+                <option value="Lucas Almeida">Lucas Almeida</option>
+              </select>
+              <span class="field-error" data-error-for="professional"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="appointmentDate">Data</label>
+              <input id="appointmentDate" name="date" type="date" required />
+              <span class="field-error" data-error-for="appointmentDate"></span>
+            </div>
+
+            <div class="field-group field-group-full">
+              <div class="field-row">
+                <label>Horários disponíveis</label>
+                <span class="hint">Horários ocupados ficam bloqueados.</span>
+              </div>
+              <div class="slots" id="timeSlots" aria-live="polite"></div>
+              <input id="appointmentTime" name="time" type="hidden" required />
+              <span class="field-error" data-error-for="appointmentTime"></span>
+            </div>
+
+            <button class="primary-button" type="submit">Confirmar agendamento</button>
+          </form>
+
+          <aside class="card confirmation-card" id="confirmationCard">
+            <p class="eyebrow">Confirmação</p>
+            <h3>Nenhum agendamento confirmado ainda</h3>
+            <p class="muted">Após enviar o formulário, os dados do agendamento aparecerão aqui.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="admin" aria-labelledby="adminTitle">
+        <div class="admin-login card" id="adminLoginCard">
+          <div>
+            <p class="eyebrow">Acesso restrito</p>
+            <h2 id="adminTitle">Entrar na administração</h2>
+            <p class="muted">Informe as credenciais administrativas para visualizar e gerenciar os agendamentos.</p>
+          </div>
+
+          <form class="login-form" id="adminLoginForm" novalidate>
+            <div class="field-group">
+              <label for="adminEmail">E-mail</label>
+              <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@agendafacil.com" required />
+            </div>
+            <div class="field-group">
+              <label for="adminPassword">Senha</label>
+              <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite a senha" required />
+            </div>
+            <span class="field-error" id="adminLoginError" aria-live="polite"></span>
+            <button class="primary-button" type="submit">Entrar</button>
+          </form>
+        </div>
+
+        <div class="admin-panel" id="adminPanel" hidden>
+          <div class="admin-header">
+            <div class="section-heading">
+              <p class="eyebrow">Administrador</p>
+              <h2>Gerenciar agendamentos</h2>
+              <p>Consulte clientes, filtre por data e atualize o status dos atendimentos.</p>
+            </div>
+
+            <div class="admin-filter card">
+              <label for="filterDate">Filtrar por data</label>
+              <div class="filter-actions">
+                <input id="filterDate" type="date" />
+                <button class="secondary-button" id="clearFilter" type="button">Limpar</button>
+                <button class="ghost-button" id="adminLogout" type="button">Sair</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Resumo dos agendamentos">
+            <article class="stat-card">
+              <span>Total</span>
+              <strong id="totalCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Confirmados</span>
+              <strong id="confirmedCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Concluídos</span>
+              <strong id="completedCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Cancelados</span>
+              <strong id="cancelledCount">0</strong>
+            </article>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Cliente</th>
+                    <th>Telefone</th>
+                    <th>Serviço</th>
+                    <th>Profissional</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTable"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <h3>Nenhum agendamento encontrado</h3>
+              <p>Crie um novo agendamento na área do cliente ou ajuste o filtro de data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Agenda Fácil</span>
+      <span>Dados persistidos no navegador com localStorage.</span>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
